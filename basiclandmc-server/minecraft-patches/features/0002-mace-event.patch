@@ -5,10 +5,18 @@ Subject: [PATCH] mace-event
 
 
 diff --git a/net/minecraft/world/item/MaceItem.java b/net/minecraft/world/item/MaceItem.java
-index 681ef7b4f6f987b1779859ed1d9bcd6e5670adab..fa0f499116093d77863cd75a455af570e4f8b1bd 100644
+index 88eb1c885850d1c4f5b0a7a013038f1de7851898..55bb77c5554cae65d4948b34b589f39f2c32ac77 100644
 --- a/net/minecraft/world/item/MaceItem.java
 +++ b/net/minecraft/world/item/MaceItem.java
-@@ -115,9 +115,15 @@ public class MaceItem extends Item {
+@@ -23,6 +23,7 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
+ import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.block.LevelEvent;
+ import net.minecraft.world.phys.Vec3;
++import org.bukkit.craftbukkit.inventory.CraftItemStack;
+ import org.jspecify.annotations.Nullable;
+ 
+ public class MaceItem extends Item {
+@@ -115,9 +116,15 @@ public class MaceItem extends Item {
                  damage = 22.0 + fallDistance - 8.0;
              }
  
@@ -19,7 +27,7 @@ index 681ef7b4f6f987b1779859ed1d9bcd6e5670adab..fa0f499116093d77863cd75a455af570
 +                double extra = EnchantmentHelper.modifyFallBasedDamage(level, attacker.getWeaponItem(), victim, damageSource, 0.0F) * fallDistance;
 +                float sum = (float) (damage + extra);
 +                if (attacker instanceof ServerPlayer player && sum > 0) new cz.basicland.stattrack.MacePlungeEvent(player.getBukkitEntity(),
-+                    attacker.getWeaponItem().asBukkitMirror(), damage, extra, fallDistance).callEvent(); // BasicLand - Add DensityDmg event
++                    CraftItemStack.asBukkitMirror(attacker.getWeaponItem()), damage, extra, fallDistance).callEvent(); // BasicLand - Add DensityDmg event
 +                return sum;
 +            } else {
 +                return (float)damage;
