@@ -1,23 +1,23 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: dan28000 <84990628+dan28000@users.noreply.github.com>
-Date: Tue, 28 Jul 2026 15:42:07 +0200
+Date: Fri, 11 Dec 2026 13:35:17 +0100
 Subject: [PATCH] optimize-defaults-for-divinemc-config
 
 
 diff --git a/src/main/java/org/bxteam/divinemc/config/DivineConfig.java b/src/main/java/org/bxteam/divinemc/config/DivineConfig.java
-index 1384ba5bb8fbcfb1b189df19aef64cd0ed78d939..98435a5f96ff3f6aeff9493e46c153e677e1522c 100644
+index e81bdcfb8e93332b184b24b0ce66c598ebb7a6d5..dffc96ca7c25441e5d4554369dbd55a276593c5e 100644
 --- a/src/main/java/org/bxteam/divinemc/config/DivineConfig.java
 +++ b/src/main/java/org/bxteam/divinemc/config/DivineConfig.java
-@@ -270,7 +270,7 @@ public class DivineConfig {
+@@ -309,7 +309,7 @@ public class DivineConfig {
  
          // Parallel world ticking settings
          @Experimental("Parallel World Ticking")
 -        public static boolean enableParallelWorldTicking = false;
 +        public static boolean enableParallelWorldTicking = true; // BasiclandMC optimize defaults
-         public static int parallelThreadCount = 4;
-         public static boolean logContainerCreationStacktraces = false;
-         public static boolean disableHardThrow = false;
-@@ -279,24 +279,24 @@ public class DivineConfig {
+         public static int maxConcurrentWorlds = 4;
+         public static boolean usePerWorldTpsBar = true;
+         public static boolean showTPSOfServerInsteadOfWorld = true;
+@@ -317,20 +317,20 @@ public class DivineConfig {
  
          // Regionized chunk ticking
          @Experimental("Regionized Chunk Ticking")
@@ -41,13 +41,8 @@ index 1384ba5bb8fbcfb1b189df19aef64cd0ed78d939..98435a5f96ff3f6aeff9493e46c153e6
 +        public static int parallelTrackerThreads = 2; // BasiclandMC optimize defaults
          public static int parallelTrackerKeepalive = 60;
  
-         // Async chunk sending settings
--        public static boolean asyncChunkSendingEnabled = false;
-+        public static boolean asyncChunkSendingEnabled = true; // BasiclandMC optimize defaults
-         public static int asyncChunkSendingMaxThreads = 1;
- 
          // Async mob spawning settings
-@@ -308,8 +308,8 @@ public class DivineConfig {
+@@ -344,8 +344,8 @@ public class DivineConfig {
  
          // Parallel sensor phase settings
          @Experimental("Parallel Sensor Phase")
@@ -56,10 +51,10 @@ index 1384ba5bb8fbcfb1b189df19aef64cd0ed78d939..98435a5f96ff3f6aeff9493e46c153e6
 +        public static boolean parallelSensorsEnabled = true; // BasiclandMC optimize defaults
 +        public static int parallelSensorsMaxThreads = 2; // BasiclandMC optimize defaults
  
-         public static void load() {
-             enableAutoAllocation();
-@@ -593,7 +593,7 @@ public class DivineConfig {
-         public static int hopperThrottleSkipTicks = 0;
+         // Guru mode settings
+         public static boolean guruMode = false;
+@@ -629,7 +629,7 @@ public class DivineConfig {
+         public static boolean skipFullHopperMinecart = false;
  
          // DAB settings
 -        public static boolean dabEnabled = false;
@@ -67,8 +62,8 @@ index 1384ba5bb8fbcfb1b189df19aef64cd0ed78d939..98435a5f96ff3f6aeff9493e46c153e6
          public static int dabStartDistance = 12;
          public static int dabStartDistanceSquared;
          public static int dabMaximumActivationFrequency = 20;
-@@ -952,7 +952,7 @@ public class DivineConfig {
-         public static int playerProfileResultCachingTimeout = 1440;
+@@ -1011,7 +1011,7 @@ public class DivineConfig {
+         public static boolean sendSpectatorChangePacket = true;
  
          // No chat reports
 -        public static boolean noChatReportsEnabled = false;
@@ -76,7 +71,7 @@ index 1384ba5bb8fbcfb1b189df19aef64cd0ed78d939..98435a5f96ff3f6aeff9493e46c153e6
          public static boolean noChatReportsAddQueryData = true;
          public static boolean noChatReportsConvertToGameMessage = true;
          public static boolean noChatReportsDebugLog = false;
-@@ -961,12 +961,12 @@ public class DivineConfig {
+@@ -1025,12 +1025,12 @@ public class DivineConfig {
  
          // Protocols
          public static boolean protocolsStrictMode = false;

@@ -1,6 +1,6 @@
 --- a/divinemc-api/build.gradle.kts
 +++ b/divinemc-api/build.gradle.kts
-@@ -114,7 +_,7 @@
+@@ -112,7 +_,7 @@
      compileOnly("org.apache.commons:commons-lang3:3.20.0") // DivineMC - Required for Bukkit
  
      // checkstyle
@@ -9,7 +9,7 @@
  }
  
  val generatedDir: java.nio.file.Path = rootProject.layout.projectDirectory.dir("paper-api/src/generated/java").asFile.toPath() // Purpur
-@@ -129,20 +_,24 @@
+@@ -127,20 +_,24 @@
              srcDir(generatedDir)
              srcDir(file("../paper-api/src/main/java"))
              srcDir(file("../purpur-api/src/main/java")) // DivineMC - Rebrand

@@ -5,10 +5,10 @@ Subject: [PATCH] task-logging
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-index a176c09d389600aeb3aa10eeb09d15c9ad80dedf..2583ef7be8c5b1ab9f1981278a4a21fa95808023 100644
+index c30c885692a8826d1c06243e0c0379a7912d9bdb..7a9c77e214d58cdf02b08c8c451065856b775ba8 100644
 --- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
-@@ -602,7 +602,9 @@ public final class CraftServer implements Server {
+@@ -576,7 +576,9 @@ public final class CraftServer implements Server {
  
          for (Plugin plugin : plugins) {
              if ((!plugin.isEnabled()) && (plugin.getDescription().getLoad() == type)) {

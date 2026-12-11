@@ -1,20 +1,8 @@
 --- a/divinemc-server/build.gradle.kts
 +++ b/divinemc-server/build.gradle.kts
-@@ -1,9 +_,6 @@
--import io.papermc.fill.model.BuildChannel
- import io.papermc.paperweight.attribute.DevBundleOutput
- import io.papermc.paperweight.util.*
- import java.time.Instant
--import kotlin.io.path.createParentDirectories
--import kotlin.io.path.writeText
+@@ -56,6 +_,35 @@
  
- plugins {
-     `java-library`
-@@ -53,8 +_,36 @@
-         }
-     }
- 
--    activeFork = divinemc
+     activeFork = divinemc
      // DivineMC end - Rebrand
 +    // BasicLandMC start - Rebrand
 +    val basiclandmc = forks.register("basiclandmc") {
@@ -46,9 +34,9 @@
 +    activeFork = basiclandmc
 +    // BasicLandMC end - Rebrand
  
-     /*updatingMinecraft { // Purpur start - TODO - snapshot - we don't need this
-         // oldPaperCommit = "d4fe85375af18bfa88f44d7c1e6a61904ae550cc"
-@@ -130,6 +_,10 @@
+     /*updatingMinecraft { // Purpur start - Rebrand - we don't need this
+         //oldPaperCommit = "e5fe71723e2ffde7cc9fafc085ac3bb73e63175e"
+@@ -139,6 +_,10 @@
          java { srcDir("../purpur-server/src/main/java") }
          resources { srcDir("../purpur-server/src/main/resources") }
          // DivineMC end - Rebrand
@@ -59,7 +47,7 @@
      }
      test {
          java { srcDir("../paper-server/src/test/java") }
-@@ -139,6 +_,10 @@
+@@ -148,6 +_,10 @@
          resources { srcDir("../purpur-server/src/test/resources") }
          // DivineMC end - Rebrand
          java { srcDir("src/test/java") } // DivineMC - Include own tests dir
@@ -70,39 +58,41 @@
      }
  }
  val log4jPlugins = sourceSets.create("log4jPlugins") {
-@@ -167,11 +_,12 @@
+@@ -176,7 +_,7 @@
  }
  
  dependencies {
 -    implementation(project(":divinemc-api")) // DivineMC - Rebrand
-+    implementation(project(":basiclandmc-api")) // DivineMC - Rebrand
-+    implementation("net.openhft:affinity:2026.2")
++    implementation(project(":basiclandmc-api")) // DivineMC - Rebrand // BasicLandMC - Rebrand
  
      // DivineMC start - Dependencies
--    implementation ("com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.5") {
--        exclude(group="org.yaml", module="snakeyaml")
-+    implementation("com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.5") {
-+        exclude(group = "org.yaml", module = "snakeyaml")
-     }
-     implementation("com.github.luben:zstd-jni:1.5.7-12")
-     implementation("at.yawk.lz4:lz4-java:1.11.2")
-@@ -260,14 +_,14 @@
+     implementation ("com.github.Carleslc.Simple-YAML:Simple-Yaml:1.8.5") {
+@@ -254,7 +_,7 @@
+     implementation("me.lucko:spark-api:0.1-20240720.200737-2")
+     implementation("me.lucko:spark-paper:1.10.191")
+ 
+-    checkstyle(project(":divinemc-checkstyle")) // DivineMC - Rebrand
++    //checkstyle(project(":divinemc-checkstyle")) // DivineMC - Rebrand
+ }
+ 
+ // DivineMC start - Hide irrelevant compilation warnings
+@@ -280,14 +_,14 @@
          val channel = rootProject.providers.gradleProperty("channel").get() // DivineMC - Channel
          attributes(
              "Main-Class" to "org.bukkit.craftbukkit.Main",
 -            "Implementation-Title" to "DivineMC", // DivineMC - Rebrand
-+            "Implementation-Title" to "BasiclandMC", // BasiclandMC - Rebrand
++            "Implementation-Title" to "BasiclandMC", // DivineMC - Rebrand // BasicLandMC - Rebrand
              "Implementation-Version" to implementationVersion,
              "Implementation-Vendor" to date,
 -            "Specification-Title" to "DivineMC", // DivineMC - Rebrand
-+            "Specification-Title" to "BasiclandMC", // BasiclandMC - Rebrand
++            "Specification-Title" to "BasiclandMC", // DivineMC - Rebrand // BasicLandMC - Rebrand
              "Specification-Version" to project.version,
 -            "Specification-Vendor" to "BX Team", // DivineMC - Rebrand
 -            "Brand-Id" to "bxteam:divinemc", // DivineMC - Rebrand
 -            "Brand-Name" to "DivineMC", // DivineMC - Rebrand
-+            "Specification-Vendor" to "BL Team", // BasiclandMC - Rebrand
-+            "Brand-Id" to "basicland:basiclandmc", // BasiclandMC - Rebrand
-+            "Brand-Name" to "BasiclandMC", // BasiclandMC - Rebrand
++            "Specification-Vendor" to "BL Team", // DivineMC - Rebrand // BasicLandMC - Rebrand
++            "Brand-Id" to "basicland:basiclandmc", // DivineMC - Rebrand // BasicLandMC - Rebrand
++            "Brand-Name" to "BasiclandMC", // DivineMC - Rebrand // BasicLandMC - Rebrand
              "Build-Number" to (build ?: ""),
              "Build-Time" to buildTime.toString(),
              "Git-Branch" to gitBranch,
