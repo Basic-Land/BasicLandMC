@@ -110,6 +110,7 @@ subprojects {
             maven("http://192.168.1.103:30451/repository/dev-snapshots/") {
                 name = "local"
                 isAllowInsecureProtocol = true
+                println(System.getenv())
                 credentials {
                     username = "${System.getenv("NEXUS_USERNAME")}"
                     password = "${System.getenv("NEXUS_PASSWORD")}"
