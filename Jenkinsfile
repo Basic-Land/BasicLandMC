@@ -18,6 +18,7 @@ pipeline {
 	    stage('build') {
 			steps {
 				script {
+				    sh 'rm -rf basiclandmc-server/build/libs'
 					runGradleTask('applyAllPatches')
 					runGradleTask('basiclandmc-server:createPaperclipJar')
 					runGradleTask('publishAllPublicationsToLocalRepository')
