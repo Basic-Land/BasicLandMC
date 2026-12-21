@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: dan28000 <84990628+dan28000@users.noreply.github.com>
 Date: Mon, 21 Dec 2026 19:45:23 +0100
-Subject: [PATCH] test
+Subject: [PATCH] entity-remove
 
 
 diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
-index 4e1a1c531f65eb54657e5da90b5389f74e1da38a..9800912800e5d98a3f7e0c84ac210e53b89b090d 100644
+index 4e1a1c531f65eb54657e5da90b5389f74e1da38a..2ea75c0148757f232397b04fc7dc0254e65e3c9c 100644
 --- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
 +++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
 @@ -8,6 +8,7 @@ import ca.spottedleaf.moonrise.common.util.WorldUtil;
@@ -16,7 +16,7 @@ index 4e1a1c531f65eb54657e5da90b5389f74e1da38a..9800912800e5d98a3f7e0c84ac210e53
  import net.minecraft.util.AbortableIterationConsumer;
  import net.minecraft.util.Mth;
  import net.minecraft.world.entity.Entity;
-@@ -199,6 +200,36 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
+@@ -199,6 +200,37 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
          }
      }
  
@@ -25,7 +25,7 @@ index 4e1a1c531f65eb54657e5da90b5389f74e1da38a..9800912800e5d98a3f7e0c84ac210e53
 +     * The predicate runs on the calling thread and must only read data that is safe to access
 +     * from that thread. Matching entities are removed asynchronously on their owning region threads.
 +     */
-+    public <T extends Entity> void removeEntitiesOfType(final EntityType<T> type, final Predicate<? super T> predicate) {
++    public <T extends Entity> int removeEntitiesOfType(final EntityType<T> type, final Predicate<? super T> predicate) {
 +        Objects.requireNonNull(type, "type");
 +        Objects.requireNonNull(predicate, "predicate");
 +        if (!(this.world instanceof ServerLevel)) {
@@ -48,6 +48,7 @@ index 4e1a1c531f65eb54657e5da90b5389f74e1da38a..9800912800e5d98a3f7e0c84ac210e53
 +                }
 +            });
 +        }
++        return matches.size();
 +    }
 +
      @Override
