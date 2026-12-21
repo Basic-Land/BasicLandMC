@@ -1,5 +1,6 @@
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.api.tasks.testing.logging.TestLogEvent
+import org.gradle.api.publish.maven.MavenPublication
 
 plugins {
     java
@@ -101,6 +102,10 @@ subprojects {
     }
 
     extensions.configure<PublishingExtension> {
+        publications.withType<MavenPublication>().configureEach {
+            version = "${rootProject.providers.gradleProperty("mcVersion").get().trim()}-SNAPSHOT"
+        }
+
         repositories {
             maven("http://nexus.basicland.cz:8081/repository/dev-snapshots/") {
                 name = "BasicLandMCSnapshots"
@@ -111,8 +116,8 @@ subprojects {
                 name = "local"
                 isAllowInsecureProtocol = true
                 credentials {
-                    username = "admin"
-                    password = "8jyG288GB!kDHxK"
+                    username = "${System.getenv("NEXUS_USERNAME")}"
+                    password = "${System.getenv("NEXUS_PASSWORD")}"
                 }
             }
         }
