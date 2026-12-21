@@ -1,0 +1,55 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: dan28000 <84990628+dan28000@users.noreply.github.com>
+Date: Mon, 21 Dec 2026 19:45:23 +0100
+Subject: [PATCH] test
+
+
+diff --git a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+index 4e1a1c531f65eb54657e5da90b5389f74e1da38a..9800912800e5d98a3f7e0c84ac210e53b89b090d 100644
+--- a/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
++++ b/ca/spottedleaf/moonrise/patches/chunk_system/level/entity/EntityLookup.java
+@@ -8,6 +8,7 @@ import ca.spottedleaf.moonrise.common.util.WorldUtil;
+ import ca.spottedleaf.moonrise.patches.chunk_system.entity.ChunkSystemEntity;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.server.level.FullChunkStatus;
++import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.util.AbortableIterationConsumer;
+ import net.minecraft.util.Mth;
+ import net.minecraft.world.entity.Entity;
+@@ -199,6 +200,36 @@ public abstract class EntityLookup implements LevelEntityGetter<Entity> {
+         }
+     }
+ 
++    /**
++     * Removes entities of the given type without accessing the region-owned entity slices.
++     * The predicate runs on the calling thread and must only read data that is safe to access
++     * from that thread. Matching entities are removed asynchronously on their owning region threads.
++     */
++    public <T extends Entity> void removeEntitiesOfType(final EntityType<T> type, final Predicate<? super T> predicate) {
++        Objects.requireNonNull(type, "type");
++        Objects.requireNonNull(predicate, "predicate");
++        if (!(this.world instanceof ServerLevel)) {
++            throw new IllegalStateException("Cannot schedule entity removal from a non-server world");
++        }
++
++        final List<T> matches = new ArrayList<>();
++        for (final Entity entity : this.entityByUUID.values()) {
++            final T casted = type.tryCast(entity);
++            if (casted != null && predicate.test(casted)) {
++                matches.add(casted);
++            }
++        }
++
++        for (final T entity : matches) {
++            entity.getBukkitEntity().taskScheduler.scheduleOrExecute((final Entity current) -> {
++                if (current.level() == this.world && !current.isRemoved()
++                        && this.entityByUUID.get(current.getUUID()) == current) {
++                    current.discard();
++                }
++            });
++        }
++    }
++
+     @Override
+     public <U extends Entity> void get(final EntityTypeTest<Entity, U> filter, final AbortableIterationConsumer<U> action) {
+         for (final Iterator<Entity> iterator = this.entityById.valueIterator(); iterator.hasNext();) {
