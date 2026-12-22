@@ -26,10 +26,13 @@ pipeline {
 			}
 	    }
 		stage('publish over SSH') {
+			environment {
+				SSH_PUBLISH_DESTINATION = credentials('SSH_PUBLISH_DESTINATION')
+			}
 			steps {
 				script {
 					if (!env.SSH_PUBLISH_DESTINATION?.trim()) {
-						error('Set SSH_PUBLISH_DESTINATION to an scp destination such as user@host:/path/')
+						error('SSH_PUBLISH_DESTINATION must contain an scp destination such as user@host:/path/')
 					}
 					sshagent(credentials: ['SSH_PUBLISH_CREDENTIALS_ID']) {
 						runGradleTask('publishToSsh')
