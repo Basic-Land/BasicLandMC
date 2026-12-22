@@ -26,7 +26,7 @@ gradle.lifecycle.beforeProject {
     val versionString = if (divinemcBuildNumber == null) {
         "$mcVersion.local-SNAPSHOT"
     } else {
-        "$mcVersion.build.$divinemcBuildNumber-${divinemcChannel.lowercase()}"
+        "$mcVersion-build.$divinemcBuildNumber-${divinemcChannel.lowercase()}"
     }
     version = versionString
 }
