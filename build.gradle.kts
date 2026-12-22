@@ -129,3 +129,28 @@ tasks.register("printMinecraftVersion") {
         println(providers.gradleProperty("mcVersion").get().trim())
     }
 }
+
+val sshPublishDestination = providers.environmentVariable("SSH_PUBLISH_DESTINATION")
+
+val publishToSsh = tasks.register<Exec>("publishToSsh") {
+    group = "publishing"
+    description = "Uploads the Paperclip server jar to SSH_PUBLISH_DESTINATION using the configured SSH credentials."
+}
+
+project(":basiclandmc-server").tasks.configureEach {
+    if (name == "createPaperclipJar") {
+        val paperclipTask = this
+        val paperclipJar = (this as io.papermc.paperweight.tasks.CreateBundlerJar).outputZip
+
+        publishToSsh.configure {
+            dependsOn(paperclipTask)
+            inputs.file(paperclipJar)
+
+            doFirst {
+                val destination = sshPublishDestination.orNull
+                    ?: throw GradleException("Set SSH_PUBLISH_DESTINATION to an scp destination such as user@host:/path/")
+                commandLine("scp", paperclipJar.get().asFile.absolutePath, destination)
+            }
+        }
+    }
+}
