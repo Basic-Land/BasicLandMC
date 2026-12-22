@@ -1,6 +1,28 @@
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.gradle.api.publish.maven.MavenPublication
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.process.CommandLineArgumentProvider
+
+abstract class SshPublishArguments : CommandLineArgumentProvider {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val archive: RegularFileProperty
+
+    @get:Input
+    abstract val destination: Property<String>
+
+    override fun asArguments(): Iterable<String> {
+        val target = destination.orNull?.takeIf { it.isNotBlank() }
+            ?: throw GradleException("Set SSH_PUBLISH_DESTINATION to an scp destination such as user@host:/path/")
+        return listOf(archive.get().asFile.absolutePath, target)
+    }
+}
 
 plugins {
     java
@@ -131,26 +153,25 @@ tasks.register("printMinecraftVersion") {
 }
 
 val sshPublishDestination = providers.environmentVariable("SSH_PUBLISH_DESTINATION")
+val sshPublishArguments = objects.newInstance<SshPublishArguments>().apply {
+    destination.set(sshPublishDestination)
+}
 
 val publishToSsh = tasks.register<Exec>("publishToSsh") {
     group = "publishing"
     description = "Uploads the Paperclip server jar to SSH_PUBLISH_DESTINATION using the configured SSH credentials."
+    executable = "scp"
+    argumentProviders.add(sshPublishArguments)
 }
 
 project(":basiclandmc-server").tasks.configureEach {
     if (name == "createPaperclipJar") {
         val paperclipTask = this
-        val paperclipJar = (this as io.papermc.paperweight.tasks.CreateBundlerJar).outputZip
+        val paperclipJar = (this as io.papermc.paperweight.tasks.CreatePaperclipJar).outputZip
 
         publishToSsh.configure {
             dependsOn(paperclipTask)
-            inputs.file(paperclipJar)
-
-            doFirst {
-                val destination = sshPublishDestination.orNull
-                    ?: throw GradleException("Set SSH_PUBLISH_DESTINATION to an scp destination such as user@host:/path/")
-                commandLine("scp", paperclipJar.get().asFile.absolutePath, destination)
-            }
+            sshPublishArguments.archive.set(paperclipJar)
         }
     }
 }
