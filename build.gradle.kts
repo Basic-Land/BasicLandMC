@@ -17,9 +17,13 @@ abstract class SshPublishArguments : CommandLineArgumentProvider {
     @get:Input
     abstract val destination: Property<String>
 
+    @get:Input
+    abstract val minecraftVersion: Property<String>
+
     override fun asArguments(): Iterable<String> {
-        val target = destination.orNull?.takeIf { it.isNotBlank() }
-            ?: throw GradleException("Set SSH_PUBLISH_DESTINATION to an scp destination such as user@host:/path/")
+        val remoteDirectory = destination.orNull?.takeIf { it.isNotBlank() }
+            ?: throw GradleException("Set SSH_PUBLISH_DESTINATION to an scp directory such as user@host:/path/")
+        val target = "${remoteDirectory.trimEnd('/')}/server-${minecraftVersion.get()}.jar"
         return listOf(archive.get().asFile.absolutePath, target)
     }
 }
@@ -155,11 +159,12 @@ tasks.register("printMinecraftVersion") {
 val sshPublishDestination = providers.environmentVariable("SSH_PUBLISH_DESTINATION")
 val sshPublishArguments = objects.newInstance<SshPublishArguments>().apply {
     destination.set(sshPublishDestination)
+    minecraftVersion.set(providers.gradleProperty("mcVersion").map { it.trim() })
 }
 
 val publishToSsh = tasks.register<Exec>("publishToSsh") {
     group = "publishing"
-    description = "Uploads the Paperclip server jar to SSH_PUBLISH_DESTINATION using the configured SSH credentials."
+    description = "Uploads the Paperclip server jar as server-<mcVersion>.jar to SSH_PUBLISH_DESTINATION using the configured SSH credentials."
     executable = "scp"
     dependsOn(":basiclandmc-server:createPaperclipJar")
     argumentProviders.add(sshPublishArguments)

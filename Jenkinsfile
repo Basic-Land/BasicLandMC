@@ -32,7 +32,7 @@ pipeline {
 			steps {
 				script {
 					if (!env.SSH_PUBLISH_DESTINATION?.trim()) {
-						error('SSH_PUBLISH_DESTINATION must contain an scp destination such as user@host:/path/')
+						error('SSH_PUBLISH_DESTINATION must contain an scp directory such as user@host:/path/')
 					}
 					sshagent(credentials: ['SSH_PUBLISH_CREDENTIALS_ID']) {
 						runGradleTask('publishToSsh')
