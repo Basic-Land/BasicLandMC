@@ -161,6 +161,7 @@ val publishToSsh = tasks.register<Exec>("publishToSsh") {
     group = "publishing"
     description = "Uploads the Paperclip server jar to SSH_PUBLISH_DESTINATION using the configured SSH credentials."
     executable = "scp"
+    dependsOn(":basiclandmc-server:createPaperclipJar")
     argumentProviders.add(sshPublishArguments)
 }
 
