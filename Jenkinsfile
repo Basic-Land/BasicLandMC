@@ -28,14 +28,10 @@ pipeline {
 		stage('publish over SSH') {
 			steps {
 				script {
-					def credentialsId = env.SSH_PUBLISH_CREDENTIALS_ID?.trim()
-					if (!credentialsId) {
-						error('Set SSH_PUBLISH_CREDENTIALS_ID to the Jenkins SSH credential ID')
-					}
 					if (!env.SSH_PUBLISH_DESTINATION?.trim()) {
 						error('Set SSH_PUBLISH_DESTINATION to an scp destination such as user@host:/path/')
 					}
-					sshagent(credentials: [credentialsId]) {
+					sshagent(credentials: ['SSH_PUBLISH_CREDENTIALS_ID']) {
 						runGradleTask('publishToSsh')
 					}
 				}
